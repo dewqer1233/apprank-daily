@@ -13,7 +13,8 @@
     "event_created_at": 1796659502,
     "content_sha256": "c2f7a9be2e65dfc8083e1f70868d36352fd2ed2760d67c5f51cdc236e7841ede",
     "relays": [
-      "wss://relay.damus.io"
+      "wss://relay.damus.io",
+      "wss://relay.primal.net"
     ]
   },
   "newsblur": {
