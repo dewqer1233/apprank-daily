@@ -9,9 +9,11 @@
     "identifier": "worldwide-app-rankings-2026-12-07",
     "public_key": "7e8a7a6704881799bf9a4328efd1b8b597f14248c92c793b6b6266dc669be4b1",
     "published_at": 1796659210,
-    "event_id": "025fb8d8c1ef468d2f4be97101d3be9563e019e1c14efb6c5667205aa82458ac",
+    "event_id": "bc010775fe638e57bf4089f01c0b425489920394cace8fbbd33d3f15c45d61af",
+    "event_created_at": 1796659502,
+    "content_sha256": "c2f7a9be2e65dfc8083e1f70868d36352fd2ed2760d67c5f51cdc236e7841ede",
     "relays": [
-      "wss://relay.primal.net"
+      "wss://relay.damus.io"
     ]
   }
 }
