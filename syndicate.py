@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta
 from urllib import error, request
 
 import extra_charts
+from newsblur_publish import FeedPending, publish_newsblur
 from publish import ROOT, REPO, METHOD, TZ, atomic_write, chart_url, commit_paths, md, read_csv, validate
 
 PAPER = "https://paper.wf"
@@ -28,8 +29,8 @@ def english_edition(day, rows, charts):
                 f"{md(by_markets['app_name'])} appeared in {by_markets['observed_markets']} markets "
                 f"and ranked #{by_markets['rank']} by estimated downloads."), "## Five apps to watch"]
     sections.append("\n".join(
-        f"{r['rank']}. {md(r['app_name'])} — {count(r):,} estimated downloads/day · {r['observed_markets']} markets"
-        for r in rows[:5]))
+        f"{r['rank']}. {md(r['app_name'])} — {count(r):,} estimated downloads/day · "
+        f"{r['observed_markets']} {'market' if int(r['observed_markets']) == 1 else 'markets'}" for r in rows[:5]))
     dev = charts["developers"]["top10"][:3]
     words = charts["keywords"]["top10"][:3]
     sections.extend(["## Developers and search terms",
@@ -100,6 +101,8 @@ def deliver(day, channels, push):
         try:
             if channel == "paper":
                 result = publish_paper(day, rows, charts)
+            elif channel == "newsblur":
+                result = publish_newsblur(day, rows, receipt.get("newsblur"))
             else:
                 result = publish_nostr(day, rows, charts, receipt.get("nostr"), english_edition(day, rows, charts))
             receipt[channel] = result
@@ -107,6 +110,10 @@ def deliver(day, channels, push):
             if push:
                 commit_paths([path.relative_to(ROOT).as_posix()], f"Record {channel} publication for {day}")
             print(f"{channel} verified: {result['url']}", flush=True)
+        except FeedPending as exc:
+            print(str(exc), flush=True)
+            if (datetime.now(TZ).date() - day).days >= 1:
+                failures.append(str(exc))
         except Exception as exc:
             failures.append(f"{channel}: {type(exc).__name__}: {exc}")
     return failures
@@ -116,21 +123,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--date")
     parser.add_argument("--push", action="store_true")
-    parser.add_argument("--only", choices=["paper", "nostr"])
+    parser.add_argument("--only", choices=["paper", "nostr", "newsblur"])
+    parser.add_argument("--pending", action="store_true", help="Retry only missing deliveries for existing editions")
     args = parser.parse_args()
     today = datetime.now(TZ).date()
     end = date.fromisoformat(args.date) if args.date else today
     if end > today:
         raise ValueError("Future edition")
-    channels = [args.only] if args.only else ["paper", "nostr"]
+    channels = [args.only] if args.only else ["paper", "nostr", "newsblur"]
     failures = []
     dates = [end] if args.date else [end - timedelta(days=i) for i in range(6, -1, -1)]
     for day in dates:
         if day < date(2026, 12, 7):
             continue
         path = ROOT / "distribution" / f"{day}.json"
+        if args.pending and not (ROOT / "data" / f"{day}.csv").exists():
+            continue
         active = channels
-        if day < end and path.exists():
+        if (day < end or args.pending) and path.exists():
             saved = json.loads(path.read_text(encoding="utf-8"))
             active = [c for c in channels if c not in saved]
         if active:

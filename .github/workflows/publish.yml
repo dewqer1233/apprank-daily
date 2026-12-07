@@ -2,6 +2,7 @@ name: Publish AppRank daily
 on:
   schedule:
     - cron: '23 2 * * *'
+    - cron: '47 4,8,14 * * *'
   workflow_dispatch:
     inputs:
       day:
@@ -31,6 +32,7 @@ jobs:
         run: |
           python -m pip install --only-binary=:all: -r requirements.txt
       - name: Publish and verify each edition
+        if: github.event.schedule != '47 4,8,14 * * *'
         env:
           TELEGRAPH_TOKEN: ${{ secrets.TELEGRAPH_TOKEN }}
           REPORT_DATE: ${{ inputs.day }}
@@ -44,17 +46,21 @@ jobs:
           else
             python publish.py daily --push
           fi
-      - name: Deliver archived editions to Paper.wf and Nostr
+      - name: Deliver archived editions to Paper.wf, Nostr and NewsBlur
         if: ${{ !cancelled() }}
         env:
           PAPER_TOKEN: ${{ secrets.PAPER_TOKEN }}
           NOSTR_PUBLISHER_KEY: ${{ secrets.NOSTR_PUBLISHER_KEY }}
+          NEWSBLUR_PASSWORD: ${{ secrets.NEWSBLUR_PASSWORD }}
           REPORT_DATE: ${{ inputs.day }}
+          RUN_SCHEDULE: ${{ github.event.schedule }}
         shell: bash
         run: |
           git config user.name 'apprank.day'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if [[ -n "$REPORT_DATE" ]]; then
+          if [[ "$RUN_SCHEDULE" == '47 4,8,14 * * *' ]]; then
+            python syndicate.py --pending --push
+          elif [[ -n "$REPORT_DATE" ]]; then
             python syndicate.py --date "$REPORT_DATE" --push
           else
             python syndicate.py --push

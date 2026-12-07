@@ -202,7 +202,7 @@ def readme(day, rows):
         "The daily report also covers the top 10 developers by estimated downloads over seven days and "
         "the top 10 global search terms by potential reach. [Developer and keyword snapshots](supplements/)", "",
         "[English market brief](https://paper.wf/apprankday/) · [Subscribe via RSS](https://paper.wf/apprankday/feed/) · "
-        "[Publication links by date](distribution/)", "",
+        "[NewsBlur](https://apprankday.newsblur.com/) · [Dated publication links, including Nostr](distribution/)", "",
         f"### [{day} 日报](reports/{day}.md)", "",
         f"统计期为 {rows[0]['window_start']} 至 {rows[0]['window_end']}。", "",
         "| 排名 | 应用 | 预计日均下载 | 覆盖市场 |", "| ---: | --- | ---: | ---: |",

@@ -12,7 +12,9 @@ from datetime import date, datetime
 from urllib import error, request
 
 import extra_charts
-from publish import FIELDS, TZ, IncompleteArticle, chart_url, validate, verify_article
+from newsblur_publish import verify_story
+from publish import FIELDS, TZ, IncompleteArticle, chart_url, fetch, validate, verify_article
+from syndicate import english_edition, paper_request
 
 
 OWNER = "dewqer1233"
@@ -62,7 +64,23 @@ def audit(day):
             raise ValueError("Supplement source missing from public report")
     record = json.loads(public_file(f"articles/{day}.json", commit))
     verify_article(day, record, supplements)
-    print(f"{day}: GitHub has {len(rows)} apps, 10 developers, 10 keywords; public article {record['url']}")
+    copies = json.loads(public_file(f"distribution/{day}.json", commit))
+    missing = [name for name in ("paper", "nostr", "newsblur") if name not in copies]
+    if missing:
+        raise MissingChart("Missing publication: " + ", ".join(missing))
+    slug = "app-store-" + str(day)
+    paper = paper_request("collections/apprankday/posts/" + slug)
+    if paper["id"] != copies["paper"]["id"] or paper["body"].strip() != english_edition(day, rows, supplements).strip():
+        raise ValueError("Public Paper.wf article differed from the chart")
+    verify_story(copies["newsblur"]["url"], f"https://paper.wf/apprankday/{slug}", day)
+    nostr = copies["nostr"]
+    if not nostr["url"].startswith("https://njump.me/naddr1") or not nostr.get("relays"):
+        raise ValueError("Missing verified Nostr address")
+    html = fetch(nostr["url"])
+    if chart_url(day).encode() not in html or nostr["public_key"].encode() not in html:
+        raise ValueError("Public Nostr page is missing its author or dated source")
+    print(f"{day}: confirmed GitHub, Telegraph, Paper.wf, Nostr and NewsBlur; "
+          f"{len(rows)} apps, 10 developers and 10 keywords in the source archive.")
 
 
 def recovery_token():

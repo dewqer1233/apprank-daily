@@ -1,6 +1,7 @@
 """One addressable NIP-23 article per edition, verified by public relay subscription."""
 
 import json
+import hashlib
 import os
 import time
 from contextlib import closing
@@ -85,7 +86,11 @@ def publish_nostr(day, rows, charts, prior, content):
     tags = [["d", slug], ["title", title], ["published_at", str(first_published)], ["t", "appstore"],
             ["summary", f"{rows[0]['app_name']} led the seven-day average download estimates. "
              "Includes developer rankings and global search terms."]]
-    full = signed(keys, 30023, tags, content, now)
+    digest = hashlib.sha256(json.dumps([tags, content], ensure_ascii=False).encode()).hexdigest()
+    previous_time = (prior or {}).get("event_created_at", 0)
+    same_version = prior and prior.get("content_sha256") == digest
+    created_at = previous_time if same_version else max(now, previous_time + 1)
+    full = signed(keys, 30023, tags, content, created_at)
     profile = signed(keys, 0, [], json.dumps({"name": "apprankday", "display_name": "apprank.day",
         "about": "Independent daily App Store charts, estimated downloads and search trends. Automated data publication.",
         "website": "https://www.apprank.day/"}, ensure_ascii=False, separators=(",", ":")), now)
@@ -96,5 +101,10 @@ def publish_nostr(day, rows, charts, prior, content):
         raise RuntimeError(" / ".join(f"{url}: {err}" for url, _, err in copies))
     address = Nip19Coordinate(Coordinate(Kind(30023), pk, slug),
                               [RelayUrl.parse(url) for url in RELAYS]).to_bech32()
+    canonical = min((event for _, event in success), key=lambda e: (-e["created_at"], e["id"]))
+    verified = {url for url, event in success if event["id"] == canonical["id"]}
+    if prior and prior["event_id"] == canonical["id"]:
+        verified.update(prior["relays"])
     return {"url": "https://njump.me/" + address, "identifier": slug, "public_key": pk.to_hex(),
-            "published_at": first_published, "event_id": success[0][1]["id"], "relays": [url for url, _ in success]}
+            "published_at": first_published, "event_id": canonical["id"], "event_created_at": canonical["created_at"],
+            "content_sha256": digest, "relays": sorted(verified)}
