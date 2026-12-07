@@ -15,5 +15,9 @@
     "relays": [
       "wss://relay.damus.io"
     ]
+  },
+  "newsblur": {
+    "url": "https://apprankday.newsblur.com/story/2026-12-07-worldwide/10379583:25a6fe",
+    "story_hash": "10379583:25a6fe"
   }
 }
