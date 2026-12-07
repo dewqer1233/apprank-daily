@@ -14,7 +14,7 @@ Daily snapshots of the top 50 worldwide free App Store apps, ranked by estimated
 | 4 | Edits | 204,593 | 174 |
 | 5 | CapCut | 196,031 | 172 |
 
-[本期 CSV](data/2026-12-07.csv) · [历期日报](reports/) · [历期 CSV](data/)
+[本期 CSV](data/2026-12-07.csv) · [本期 Telegraph 日报](https://telegra.ph/2026-12-07-全球免费-App-榜前-50-名--apprankday-12-07) · [历期日报](reports/) · [历期 CSV](data/)
 
 ### 如何使用
 

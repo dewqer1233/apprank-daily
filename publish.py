@@ -171,6 +171,9 @@ def report(rows, day):
     for r in rows:
         parts.append(f"| {r['rank']} | [{md(r['app_name'])}]({r['app_url']}) | {md(r['developer'])} | "
                      f"{r['observed_markets']} | {r['observed_days']}/7 | {int(r['estimated_avg_daily_downloads']):,} |")
+    article = ROOT / "articles" / f"{day}.json"
+    if article.exists():
+        parts.extend(["", f"[阅读本期 Telegraph 图文日报]({json.loads(article.read_text(encoding='utf-8'))['url']})"])
     return "\n".join(parts) + "\n"
 
 
@@ -185,8 +188,12 @@ def readme(day, rows):
     ]
     for r in rows[:5]:
         lines.append(f"| {r['rank']} | {md(r['app_name'])} | {int(r['estimated_avg_daily_downloads']):,} | {r['observed_markets']} |")
+    article = ROOT / "articles" / f"{day}.json"
+    article_link = ""
+    if article.exists():
+        article_link = " · [本期 Telegraph 日报](" + json.loads(article.read_text(encoding="utf-8"))["url"] + ")"
     lines.extend([
-        "", f"[本期 CSV](data/{day}.csv) · [历期日报](reports/) · [历期 CSV](data/)", "",
+        "", f"[本期 CSV](data/{day}.csv){article_link} · [历期日报](reports/) · [历期 CSV](data/)", "",
         "### 如何使用", "",
         "每行记录日期、统计期、榜单位置、App Store ID、应用名、开发者、分类、有记录的市场数和天数、"
         "预计日均下载量，以及原榜与详情链接。以日期和 App Store ID 识别一条记录。", "",
@@ -301,8 +308,10 @@ def publish_day(day, push):
     if push:
         commit_paths([f"data/{day}.csv", f"reports/{day}.md", "README.md"], f"Publish worldwide top 50 for {day}")
     url = publish_article(day, rows)
+    # The archive can be published even when the article platform is unavailable.
+    capture(day)
     if push:
-        commit_paths([f"articles/{day}.json"], f"Record published article for {day}")
+        commit_paths([f"articles/{day}.json", f"reports/{day}.md", "README.md"], f"Link published article for {day}")
     print(f"Published and verified {day}: 50 apps, {url}")
 
 
@@ -311,6 +320,7 @@ def main():
     parser.add_argument("action", choices=["capture", "publish", "verify", "daily"])
     parser.add_argument("--date", default="")
     parser.add_argument("--push", action="store_true", help="Commit only the public files produced by this command.")
+    parser.add_argument("--check-source", action="store_true", help="Also fetch and validate the live dated chart on verification.")
     args = parser.parse_args()
     today = datetime.now(TZ).date()
     day = date.fromisoformat(args.date) if args.date else today
@@ -339,6 +349,9 @@ def main():
         validate(read_csv(ROOT / "data" / f"{day}.csv"), day)
         record = json.loads((ROOT / "articles" / f"{day}.json").read_text(encoding="utf-8"))
         verify_article(day, record)
+        if args.check_source:
+            live = parse_chart(fetch(chart_url(day)), day)
+            print(f"Live dated source returned {len(live)} ranked apps")
         print(f"Verified {day}: 50 apps, {record['url']}")
         return
     rows = capture(day)

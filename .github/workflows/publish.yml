@@ -40,7 +40,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [[ -n "$REPORT_DATE" ]]; then
             python publish.py publish --date "$REPORT_DATE" --push
-            python publish.py verify --date "$REPORT_DATE"
+            python publish.py verify --date "$REPORT_DATE" --check-source
           else
             python publish.py daily --push
           fi
