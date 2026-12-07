@@ -11,6 +11,7 @@ import sys
 from datetime import date, datetime
 from urllib import error, request
 
+import extra_charts
 from publish import FIELDS, TZ, chart_url, validate, verify_article
 
 
@@ -37,6 +38,10 @@ def public_file(path, commit):
     return base64.b64decode(result["content"])
 
 
+class MissingChart(Exception):
+    pass
+
+
 def audit(day):
     commit = github("/git/ref/heads/main")["object"]["sha"]
     dataset = public_file(f"data/{day}.csv", commit)
@@ -48,9 +53,16 @@ def audit(day):
     report = public_file(f"reports/{day}.md", commit).decode("utf-8")
     if chart_url(day) not in report:
         raise ValueError("Public report missing its dated source")
+    supplements = json.loads(public_file(f"supplements/{day}.json", commit))
+    for kind in extra_charts.KINDS:
+        if kind not in supplements:
+            raise MissingChart(kind)
+        extra_charts.check(kind, supplements[kind], day)
+        if supplements[kind]["source"] not in report:
+            raise ValueError("Supplement source missing from public report")
     record = json.loads(public_file(f"articles/{day}.json", commit))
-    verify_article(day, record)
-    print(f"{day}: GitHub has {len(rows)} validated rows and a dated report; public article {record['url']}")
+    verify_article(day, record, supplements)
+    print(f"{day}: GitHub has {len(rows)} apps, 10 developers, 10 keywords; public article {record['url']}")
 
 
 def recovery_token():
@@ -92,7 +104,7 @@ if __name__ == "__main__":
         sys.exit("Date outside the publication period")
     try:
         audit(edition)
-    except error.HTTPError as exc:
-        if exc.code != 404 or not opts.recover:
+    except (error.HTTPError, MissingChart) as exc:
+        if not opts.recover or (isinstance(exc, error.HTTPError) and exc.code != 404):
             raise
         recover(edition)

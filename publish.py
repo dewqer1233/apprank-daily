@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import os
@@ -14,6 +15,7 @@ from pathlib import Path
 from urllib import error, parse, request
 
 from lxml import html
+import extra_charts
 
 
 ROOT = Path(__file__).resolve().parent
@@ -160,6 +162,7 @@ def md(value):
 
 
 def report(rows, day):
+    extra = extra_charts.load(ROOT, day)
     parts = [
         "# " + title(day), "", f"统计期为 {rows[0]['window_start']} 至 {rows[0]['window_end']}。",
         "", *[para + "\n" for para in prose(rows, day)],
@@ -171,6 +174,20 @@ def report(rows, day):
     for r in rows:
         parts.append(f"| {r['rank']} | [{md(r['app_name'])}]({r['app_url']}) | {md(r['developer'])} | "
                      f"{r['observed_markets']} | {r['observed_days']}/7 | {int(r['estimated_avg_daily_downloads']):,} |")
+    if "developers" in extra:
+        chart = extra["developers"]
+        parts.extend(["", "## 全球开发者榜前十", "", "按所选七天的下载量估算排序，保留源站显示精度。",
+                      f"[开发者日期榜单]({chart['source']})", "",
+                      "| 排名 | 开发者 | 已发现应用 | 覆盖市场 | 七天下载量估算 |", "| ---: | --- | ---: | ---: | ---: |"])
+        for r in chart["top10"]:
+            parts.append(f"| {r['rank']} | [{md(r['name'])}]({r['url']}) | {r['apps']} | {r['observed_markets']} | {r['estimated_period_downloads_display']} |")
+    if "keywords" in extra:
+        chart = extra["keywords"]
+        parts.extend(["", "## 全球搜索词榜前十", "", "潜在覆盖分综合各市场的人口和词的流行度。实际搜索次数需要单独观测。",
+                      f"[关键词日期榜单]({chart['source']})", "",
+                      "| 排名 | 关键词 | 潜在覆盖分 | 已观测市场 | 搜索结果首位应用 |", "| ---: | --- | ---: | ---: | --- |"])
+        for r in chart["top10"]:
+            parts.append(f"| {r['rank']} | [{md(r['name'])}]({r['url']}) | {r['potential_reach_score_display']} | {r['observed_markets']} | {md(r['leading_app'])} |")
     article = ROOT / "articles" / f"{day}.json"
     if article.exists():
         parts.extend(["", f"[阅读本期 Telegraph 图文日报]({json.loads(article.read_text(encoding='utf-8'))['url']})"])
@@ -182,6 +199,8 @@ def readme(day, rows):
         "# apprank.day · 全球免费 App 榜", "",
         "Daily snapshots of the top 50 worldwide free App Store apps, ranked by estimated average daily "
         "downloads over the preceding seven days. Each dated CSV preserves the public chart as observed.", "",
+        "The daily report also covers the top 10 developers by estimated downloads over seven days and "
+        "the top 10 global search terms by potential reach. [Developer and keyword snapshots](supplements/)", "",
         f"### [{day} 日报](reports/{day}.md)", "",
         f"统计期为 {rows[0]['window_start']} 至 {rows[0]['window_end']}。", "",
         "| 排名 | 应用 | 预计日均下载 | 覆盖市场 |", "| ---: | --- | ---: | ---: |",
@@ -205,8 +224,10 @@ def readme(day, rows):
     return "\n".join(lines)
 
 
-def capture(day):
+def capture(day, collect_supplements=True):
     rows = edition(day)
+    if collect_supplements:
+        extra_charts.capture(ROOT, day, fetch, atomic_write)
     atomic_write(ROOT / "reports" / f"{day}.md", report(rows, day).encode())
     latest = max((ROOT / "data").glob("????-??-??.csv")).stem
     latest_rows = rows if latest == str(day) else read_csv(ROOT / "data" / f"{latest}.csv")
@@ -249,7 +270,7 @@ def article_content(day, rows):
         node("li", f"{r['app_name']} · 估算日均 {int(r['estimated_avg_daily_downloads']):,} 次"
                    f" · 覆盖 {r['observed_markets']} 个市场") for r in rows[:10]
     ]
-    return [
+    content = [
         node("p", f"统计期为 {first['window_start']} 至 {first['window_end']}。本期观察全球免费 App 榜前 50 名，以下列出前十。"),
         *[node("p", paragraph) for paragraph in prose(rows, day)],
         node("h3", "全球前十"), node("ol", *entries), node("h3", "如何读这个榜单"),
@@ -258,29 +279,50 @@ def article_content(day, rows):
         node("p", node("a", "全球前 50 名与开发者明细", href=f"{REPO}/blob/main/reports/{day}.md"), " · ",
              node("a", "原始日期榜单", href=chart_url(day)), " · ", node("a", "估算方法", href=METHOD)),
     ]
+    extra = extra_charts.load(ROOT, day)
+    if "developers" in extra:
+        chart = extra["developers"]
+        content.extend([node("h3", "七天下载量估算居前的开发者"), node("ol", *[
+            node("li", f"{r['name']} · 七天估算 {r['estimated_period_downloads_display']} 次 · 覆盖 {r['observed_markets']} 个市场")
+            for r in chart["top10"][:3]]), node("p", node("a", "开发者日期榜单", href=chart["source"]))])
+    if "keywords" in extra:
+        chart = extra["keywords"]
+        content.extend([node("h3", "潜在覆盖分居前的搜索词"), node("ol", *[
+            node("li", f"{r['name']} · 在 {r['observed_markets']} 个市场有记录 · 搜索结果首位为 {r['leading_app'] or '暂无记录'}")
+            for r in chart["top10"][:3]]), node("p", "按市场人口与流行度计算潜在覆盖分。",
+            node("a", "关键词日期榜单", href=chart["source"]))])
+    return content
 
 
 def publish_article(day, rows):
     receipt = ROOT / "articles" / f"{day}.json"
+    content = json.dumps(article_content(day, rows), ensure_ascii=False)
+    fingerprint = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    page = None
     if receipt.exists():
         record = json.loads(receipt.read_text(encoding="utf-8"))
         verify_article(day, record)
-        return record["url"]
+        if record.get("content_sha256") == fingerprint:
+            return record["url"]
+        page = record
     token = os.environ.get("TELEGRAPH_TOKEN")
     if not token:
         raise RuntimeError("Telegraph publishing credential unavailable")
-    page = find_article(token, day)
     if page is None:
-        page = telegraph("createPage", {"access_token": token, "title": title(day), "author_name": "apprank.day",
-                         "author_url": "https://www.apprank.day/",
-                         "content": json.dumps(article_content(day, rows), ensure_ascii=False)})
-    record = {"date": str(day), "url": page["url"], "path": page["path"]}
-    verify_article(day, record)
+        page = find_article(token, day)
+    fields = {"access_token": token, "title": title(day), "author_name": "apprank.day",
+              "author_url": "https://www.apprank.day/", "content": content}
+    if page is None:
+        page = telegraph("createPage", fields)
+    else:
+        page = telegraph("editPage", dict(fields, path=page["path"]))
+    record = {"date": str(day), "url": page["url"], "path": page["path"], "content_sha256": fingerprint}
+    verify_article(day, record, extra_charts.load(ROOT, day))
     atomic_write(receipt, (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
     return record["url"]
 
 
-def verify_article(day, record):
+def verify_article(day, record, supplements=None):
     path = record["path"]
     if (record["date"] != str(day) or not re.fullmatch(r"[\w%.-]+", path)
             or record["url"] != "https://telegra.ph/" + path):
@@ -289,6 +331,8 @@ def verify_article(day, record):
     content = json.dumps(page["content"], ensure_ascii=False)
     if page["title"] != title(day) or page.get("author_name") != "apprank.day" or chart_url(day) not in content:
         raise ValueError("Public article does not match the edition")
+    if supplements and any(chart["source"] not in content for chart in supplements.values()):
+        raise ValueError("Public article is missing a published chart")
 
 
 def git(*args):
@@ -305,14 +349,20 @@ def commit_paths(paths, message):
 
 def publish_day(day, push):
     rows = capture(day)
+    supplement = extra_charts.load(ROOT, day)
     if push:
-        commit_paths([f"data/{day}.csv", f"reports/{day}.md", "README.md"], f"Publish worldwide top 50 for {day}")
+        paths = [f"data/{day}.csv", f"reports/{day}.md", "README.md"]
+        if supplement:
+            paths.append(f"supplements/{day}.json")
+        commit_paths(paths, f"Publish worldwide rankings for {day}")
     url = publish_article(day, rows)
     # The archive can be published even when the article platform is unavailable.
-    capture(day)
+    capture(day, collect_supplements=False)
     if push:
         commit_paths([f"articles/{day}.json", f"reports/{day}.md", "README.md"], f"Link published article for {day}")
-    print(f"Published and verified {day}: 50 apps, {url}")
+    if set(supplement) != set(extra_charts.KINDS):
+        raise RuntimeError("Primary chart published; supplementary ranking pending")
+    print(f"Published and verified {day}: 50 apps, 10 developers, 10 keywords, {url}")
 
 
 def main():
@@ -333,7 +383,8 @@ def main():
             candidate = day - timedelta(days=offset)
             if candidate < date(2026, 12, 7):
                 continue
-            if candidate < day and (ROOT / "articles" / f"{candidate}.json").exists():
+            if (candidate < day and (ROOT / "articles" / f"{candidate}.json").exists()
+                    and set(extra_charts.load(ROOT, candidate)) == set(extra_charts.KINDS)):
                 continue
             try:
                 publish_day(candidate, args.push)
@@ -348,7 +399,10 @@ def main():
     if args.action == "verify":
         validate(read_csv(ROOT / "data" / f"{day}.csv"), day)
         record = json.loads((ROOT / "articles" / f"{day}.json").read_text(encoding="utf-8"))
-        verify_article(day, record)
+        supplements = extra_charts.load(ROOT, day)
+        for kind in extra_charts.KINDS:
+            extra_charts.check(kind, supplements[kind], day)
+        verify_article(day, record, supplements)
         if args.check_source:
             live = parse_chart(fetch(chart_url(day)), day)
             print(f"Live dated source returned {len(live)} ranked apps")
