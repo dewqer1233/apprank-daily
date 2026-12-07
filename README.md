@@ -2,6 +2,8 @@
 
 Daily snapshots of the top 50 worldwide free App Store apps, ranked by estimated average daily downloads over the preceding seven days. Each dated CSV preserves the public chart as observed.
 
+The daily report also covers the top 10 developers by estimated downloads over seven days and the top 10 global search terms by potential reach. [Developer and keyword snapshots](supplements/)
+
 ### [2026-12-07 日报](reports/2026-12-07.md)
 
 统计期为 2026-11-30 至 2026-12-06。
