@@ -65,3 +65,6 @@ jobs:
           else
             python syndicate.py --push
           fi
+      - name: Update public article links for the Chinese and international sites
+        if: ${{ !cancelled() }}
+        run: python site_index.py --push

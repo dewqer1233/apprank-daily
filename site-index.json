@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "editions": [
+    {
+      "date": "2026-12-07",
+      "app": "ChatGPT",
+      "downloads": 502768,
+      "markets": 169,
+      "links": {
+        "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2026-12-07.md",
+        "telegraph": "https://telegra.ph/2026-12-07-全球免费-App-榜前-50-名--apprankday-12-07",
+        "paper": "https://paper.wf/apprankday/app-store-2026-12-07",
+        "newsblur": "https://apprankday.newsblur.com/story/2026-12-07-worldwide/10379583:25a6fe",
+        "nostr": "https://njump.me/naddr1qqshwmmjd3j8w6tyv5kkzurs94exzmntd9hxwuedxgcryd3dxyez6vphqgs8azn6vuzgs9ueh7dyx2806xutt9l3gfyvjtre8d4kyekuv6d7fvgrqsqqqa28qyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqpz3mhxue69uhhyetvv9ujuerpd46hxtnfduz0j34a"
+      },
+      "developer": "Google",
+      "keyword": "instagram"
+    }
+  ]
+}
