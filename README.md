@@ -4,6 +4,8 @@ Daily snapshots of the top 50 worldwide free App Store apps, ranked by estimated
 
 The daily report also covers the top 10 developers by estimated downloads over seven days and the top 10 global search terms by potential reach. [Developer and keyword snapshots](supplements/)
 
+[English market brief](https://paper.wf/apprankday/) · [Subscribe via RSS](https://paper.wf/apprankday/feed/) · [Publication links by date](distribution/)
+
 ### [2026-12-07 日报](reports/2026-12-07.md)
 
 统计期为 2026-11-30 至 2026-12-06。
