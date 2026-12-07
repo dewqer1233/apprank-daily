@@ -1,0 +1,45 @@
+name: Publish AppRank daily
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Optional edition date (YYYY-MM-DD, UTC+8)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apprank-daily-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install HTML parser
+        run: python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Publish and verify each edition
+        env:
+          TELEGRAPH_TOKEN: ${{ secrets.TELEGRAPH_TOKEN }}
+          REPORT_DATE: ${{ inputs.day }}
+        shell: bash
+        run: |
+          git config user.name 'apprank.day'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ -n "$REPORT_DATE" ]]; then
+            python publish.py publish --date "$REPORT_DATE" --push
+            python publish.py verify --date "$REPORT_DATE"
+          else
+            python publish.py daily --push
+          fi
