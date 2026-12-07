@@ -294,16 +294,38 @@ def article_content(day, rows):
     return content
 
 
+class IncompleteArticle(ValueError):
+    pass
+
+
+def article_payload(day, rows):
+    content = json.dumps(article_content(day, rows), ensure_ascii=False)
+    return content, hashlib.sha256(content.encode("utf-8")).hexdigest()
+
+
+def archived_complete(day):
+    receipt = ROOT / "articles" / f"{day}.json"
+    if not receipt.is_file() or set(extra_charts.load(ROOT, day)) != set(extra_charts.KINDS):
+        return False
+    rows = read_csv(ROOT / "data" / f"{day}.csv")
+    _, expected = article_payload(day, rows)
+    return json.loads(receipt.read_text(encoding="utf-8")).get("content_sha256") == expected
+
+
 def publish_article(day, rows):
     receipt = ROOT / "articles" / f"{day}.json"
-    content = json.dumps(article_content(day, rows), ensure_ascii=False)
-    fingerprint = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    content, fingerprint = article_payload(day, rows)
     page = None
     if receipt.exists():
         record = json.loads(receipt.read_text(encoding="utf-8"))
-        verify_article(day, record)
         if record.get("content_sha256") == fingerprint:
-            return record["url"]
+            try:
+                verify_article(day, record, extra_charts.load(ROOT, day))
+                return record["url"]
+            except IncompleteArticle:
+                pass
+        else:
+            verify_article(day, record)
         page = record
     token = os.environ.get("TELEGRAPH_TOKEN")
     if not token:
@@ -332,7 +354,7 @@ def verify_article(day, record, supplements=None):
     if page["title"] != title(day) or page.get("author_name") != "apprank.day" or chart_url(day) not in content:
         raise ValueError("Public article does not match the edition")
     if supplements and any(chart["source"] not in content for chart in supplements.values()):
-        raise ValueError("Public article is missing a published chart")
+        raise IncompleteArticle("Public article is missing a published chart")
 
 
 def git(*args):
@@ -383,10 +405,9 @@ def main():
             candidate = day - timedelta(days=offset)
             if candidate < date(2026, 12, 7):
                 continue
-            if (candidate < day and (ROOT / "articles" / f"{candidate}.json").exists()
-                    and set(extra_charts.load(ROOT, candidate)) == set(extra_charts.KINDS)):
-                continue
             try:
+                if candidate < day and archived_complete(candidate):
+                    continue
                 publish_day(candidate, args.push)
             except (ValueError, OSError, RuntimeError, KeyError, subprocess.CalledProcessError) as exc:
                 failures.append(f"{candidate}: {exc}")

@@ -12,7 +12,7 @@ from datetime import date, datetime
 from urllib import error, request
 
 import extra_charts
-from publish import FIELDS, TZ, chart_url, validate, verify_article
+from publish import FIELDS, TZ, IncompleteArticle, chart_url, validate, verify_article
 
 
 OWNER = "dewqer1233"
@@ -104,7 +104,7 @@ if __name__ == "__main__":
         sys.exit("Date outside the publication period")
     try:
         audit(edition)
-    except (error.HTTPError, MissingChart) as exc:
+    except (error.HTTPError, MissingChart, IncompleteArticle) as exc:
         if not opts.recover or (isinstance(exc, error.HTTPError) and exc.code != 404):
             raise
         recover(edition)
