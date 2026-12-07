@@ -3,6 +3,7 @@
 import json
 import os
 import time
+from contextlib import closing
 from concurrent.futures import ThreadPoolExecutor
 
 RELAYS = ("wss://relay.primal.net", "wss://relay.damus.io")
@@ -46,7 +47,7 @@ def relay_copy(url, article, profile):
         raise RuntimeError("Incomplete relay subscription")
 
     try:
-        with websocket.create_connection(url, timeout=12, suppress_origin=True) as ws:
+        with closing(websocket.create_connection(url, timeout=12, suppress_origin=True)) as ws:
             for candidate in (profile, article):
                 existing = read_existing(ws, candidate)
                 same = existing and existing["content"] == candidate["content"] and existing["tags"] == candidate["tags"]
