@@ -18,7 +18,7 @@ The daily report also covers the top 10 developers by estimated downloads over s
 | 4 | Claude by Anthropic | 210,030 | 166 |
 | 5 | CapCut | 200,796 | 172 |
 
-[本期 CSV](data/2026-12-10.csv) · [历期日报](reports/) · [历期 CSV](data/)
+[本期 CSV](data/2026-12-10.csv) · [本期 Telegraph 日报](https://telegra.ph/2026-12-10-全球免费-App-榜前-50-名--apprankday-12-10) · [历期日报](reports/) · [历期 CSV](data/)
 
 ### 如何使用
 
