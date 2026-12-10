@@ -1,0 +1,174 @@
+{
+  "developers": {
+    "source": "https://www.xusass.cn/zh-CN/developers/global/all/all/downloads/7/2026-12-10/page/1.html",
+    "date": "2026-12-10",
+    "top10": [
+      {
+        "rank": 1,
+        "name": "Google",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/281956209/global/7/latest/page/1.html",
+        "apps": 77,
+        "observed_markets": 175,
+        "estimated_period_downloads_display": "8.72M"
+      },
+      {
+        "rank": 2,
+        "name": "OpenAI OpCo, LLC",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/1684349733/global/7/latest/page/1.html",
+        "apps": 2,
+        "observed_markets": 169,
+        "estimated_period_downloads_display": "3.48M"
+      },
+      {
+        "rank": 3,
+        "name": "Instagram, Inc.",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/389801255/global/7/latest/page/1.html",
+        "apps": 5,
+        "observed_markets": 175,
+        "estimated_period_downloads_display": "2.76M"
+      },
+      {
+        "rank": 4,
+        "name": "Beijing Douyin Technology Co., Ltd.",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/1170416082/global/7/latest/page/1.html",
+        "apps": 12,
+        "observed_markets": 4,
+        "estimated_period_downloads_display": "2.65M"
+      },
+      {
+        "rank": 5,
+        "name": "Meta Platforms, Inc.",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/284882218/global/7/latest/page/1.html",
+        "apps": 20,
+        "observed_markets": 175,
+        "estimated_period_downloads_display": "2.50M"
+      },
+      {
+        "rank": 6,
+        "name": "Microsoft Corporation",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/298856275/global/7/latest/page/1.html",
+        "apps": 64,
+        "observed_markets": 175,
+        "estimated_period_downloads_display": "1.95M"
+      },
+      {
+        "rank": 7,
+        "name": "Voodoo",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/714804730/global/7/latest/page/1.html",
+        "apps": 254,
+        "observed_markets": 174,
+        "estimated_period_downloads_display": "1.80M"
+      },
+      {
+        "rank": 8,
+        "name": "Bytedance Pte. Ltd",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/1497663561/global/7/latest/page/1.html",
+        "apps": 6,
+        "observed_markets": 173,
+        "estimated_period_downloads_display": "1.68M"
+      },
+      {
+        "rank": 9,
+        "name": "Apple",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/284417353/global/7/latest/page/1.html",
+        "apps": 105,
+        "observed_markets": 175,
+        "estimated_period_downloads_display": "1.53M"
+      },
+      {
+        "rank": 10,
+        "name": "Anthropic PBC",
+        "url": "https://www.xusass.cn/zh-CN/developer/app-store/1719695350/global/7/latest/page/1.html",
+        "apps": 3,
+        "observed_markets": 166,
+        "estimated_period_downloads_display": "1.52M"
+      }
+    ]
+  },
+  "keywords": {
+    "source": "https://www.xusass.cn/zh-CN/keywords/global/_/2026-12-10/all/page/1.html",
+    "date": "2026-12-10",
+    "top10": [
+      {
+        "rank": 1,
+        "name": "instagram",
+        "url": "https://www.xusass.cn/zh-CN/keywords/instagram.html?date=2026-12-10",
+        "observed_markets": 157,
+        "potential_reach_score_display": "60.61亿",
+        "leading_app": "Instagram"
+      },
+      {
+        "rank": 2,
+        "name": "youtube",
+        "url": "https://www.xusass.cn/zh-CN/keywords/youtube.html?date=2026-12-10",
+        "observed_markets": 157,
+        "potential_reach_score_display": "55.22亿",
+        "leading_app": "YouTube"
+      },
+      {
+        "rank": 3,
+        "name": "whatsapp",
+        "url": "https://www.xusass.cn/zh-CN/keywords/whatsapp.html?date=2026-12-10",
+        "observed_markets": 154,
+        "potential_reach_score_display": "54.78亿",
+        "leading_app": "WhatsApp"
+      },
+      {
+        "rank": 4,
+        "name": "facebook",
+        "url": "https://www.xusass.cn/zh-CN/keywords/facebook.html?date=2026-12-10",
+        "observed_markets": 157,
+        "potential_reach_score_display": "52.38亿",
+        "leading_app": "Facebook"
+      },
+      {
+        "rank": 5,
+        "name": "snapchat",
+        "url": "https://www.xusass.cn/zh-CN/keywords/snapchat.html?date=2026-12-10",
+        "observed_markets": 156,
+        "potential_reach_score_display": "52.32亿",
+        "leading_app": "Snapchat"
+      },
+      {
+        "rank": 6,
+        "name": "telegram",
+        "url": "https://www.xusass.cn/zh-CN/keywords/telegram.html?date=2026-12-10",
+        "observed_markets": 97,
+        "potential_reach_score_display": "51.77亿",
+        "leading_app": "Telegram Messenger"
+      },
+      {
+        "rank": 7,
+        "name": "google",
+        "url": "https://www.xusass.cn/zh-CN/keywords/google.html?date=2026-12-10",
+        "observed_markets": 136,
+        "potential_reach_score_display": "49.72亿",
+        "leading_app": "Google"
+      },
+      {
+        "rank": 8,
+        "name": "tik tok",
+        "url": "https://www.xusass.cn/zh-CN/keywords/tik%20tok.html?date=2026-12-10",
+        "observed_markets": 95,
+        "potential_reach_score_display": "49.62亿",
+        "leading_app": "TikTok"
+      },
+      {
+        "rank": 9,
+        "name": "x",
+        "url": "https://www.xusass.cn/zh-CN/keywords/x.html?date=2026-12-10",
+        "observed_markets": 55,
+        "potential_reach_score_display": "49.6亿",
+        "leading_app": "X"
+      },
+      {
+        "rank": 10,
+        "name": "uber",
+        "url": "https://www.xusass.cn/zh-CN/keywords/uber.html?date=2026-12-10",
+        "observed_markets": 124,
+        "potential_reach_score_display": "49.41亿",
+        "leading_app": "优步"
+      }
+    ]
+  }
+}
