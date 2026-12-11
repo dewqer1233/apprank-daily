@@ -2,6 +2,20 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-12",
+      "app": "ChatGPT",
+      "downloads": 407731,
+      "markets": 169,
+      "links": {
+        "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2026-12-12.md",
+        "telegraph": "https://telegra.ph/2026-12-12-全球免费-App-榜前-50-名--apprankday-12-11",
+        "paper": "https://paper.wf/apprankday/app-store-2026-12-12",
+        "nostr": "https://njump.me/naddr1qqshwmmjd3j8w6tyv5kkzurs94exzmntd9hxwuedxgcryd3dxyez6vfjqgs8azn6vuzgs9ueh7dyx2806xutt9l3gfyvjtre8d4kyekuv6d7fvgrqsqqqa28qyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdu93u58d"
+      },
+      "developer": "Google",
+      "keyword": "instagram"
+    },
+    {
       "date": "2026-12-11",
       "app": "ChatGPT",
       "downloads": 434326,
@@ -10,6 +24,7 @@
         "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2026-12-11.md",
         "telegraph": "https://telegra.ph/2026-12-11-全球免费-App-榜前-50-名--apprankday-12-10",
         "paper": "https://paper.wf/apprankday/app-store-2026-12-11",
+        "newsblur": "https://apprankday.newsblur.com/story/2026-12-11-worldwide/10379583:c8259f",
         "nostr": "https://njump.me/naddr1qqshwmmjd3j8w6tyv5kkzurs94exzmntd9hxwuedxgcryd3dxyez6vf3qgs8azn6vuzgs9ueh7dyx2806xutt9l3gfyvjtre8d4kyekuv6d7fvgrqsqqqa28qyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdur56z0v"
       },
       "developer": "Google",
