@@ -16,5 +16,9 @@
       "wss://relay.damus.io",
       "wss://relay.primal.net"
     ]
+  },
+  "newsblur": {
+    "url": "https://apprankday.newsblur.com/story/2026-12-11-worldwide/10379583:c8259f",
+    "story_hash": "10379583:c8259f"
   }
 }
