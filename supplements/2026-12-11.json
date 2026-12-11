@@ -84,5 +84,91 @@
         "estimated_period_downloads_display": "1.53M"
       }
     ]
+  },
+  "keywords": {
+    "source": "https://www.xusass.cn/zh-CN/keywords/global/_/2026-12-11/all/page/1.html",
+    "date": "2026-12-11",
+    "top10": [
+      {
+        "rank": 1,
+        "name": "instagram",
+        "url": "https://www.xusass.cn/zh-CN/keywords/instagram.html?date=2026-12-11",
+        "observed_markets": 125,
+        "potential_reach_score_display": "60.61亿",
+        "leading_app": "Instagram"
+      },
+      {
+        "rank": 2,
+        "name": "youtube",
+        "url": "https://www.xusass.cn/zh-CN/keywords/youtube.html?date=2026-12-11",
+        "observed_markets": 119,
+        "potential_reach_score_display": "55.22亿",
+        "leading_app": "YouTube"
+      },
+      {
+        "rank": 3,
+        "name": "whatsapp",
+        "url": "https://www.xusass.cn/zh-CN/keywords/whatsapp.html?date=2026-12-11",
+        "observed_markets": 117,
+        "potential_reach_score_display": "54.78亿",
+        "leading_app": "WhatsApp"
+      },
+      {
+        "rank": 4,
+        "name": "facebook",
+        "url": "https://www.xusass.cn/zh-CN/keywords/facebook.html?date=2026-12-11",
+        "observed_markets": 112,
+        "potential_reach_score_display": "52.38亿",
+        "leading_app": "Facebook"
+      },
+      {
+        "rank": 5,
+        "name": "snapchat",
+        "url": "https://www.xusass.cn/zh-CN/keywords/snapchat.html?date=2026-12-11",
+        "observed_markets": 111,
+        "potential_reach_score_display": "52.32亿",
+        "leading_app": "Snapchat"
+      },
+      {
+        "rank": 6,
+        "name": "telegram",
+        "url": "https://www.xusass.cn/zh-CN/keywords/telegram.html?date=2026-12-11",
+        "observed_markets": 87,
+        "potential_reach_score_display": "51.77亿",
+        "leading_app": "Telegram Messenger"
+      },
+      {
+        "rank": 7,
+        "name": "google",
+        "url": "https://www.xusass.cn/zh-CN/keywords/google.html?date=2026-12-11",
+        "observed_markets": 104,
+        "potential_reach_score_display": "49.72亿",
+        "leading_app": "Google"
+      },
+      {
+        "rank": 8,
+        "name": "tik tok",
+        "url": "https://www.xusass.cn/zh-CN/keywords/tik%20tok.html?date=2026-12-11",
+        "observed_markets": 85,
+        "potential_reach_score_display": "49.62亿",
+        "leading_app": "Instagram"
+      },
+      {
+        "rank": 9,
+        "name": "x",
+        "url": "https://www.xusass.cn/zh-CN/keywords/x.html?date=2026-12-11",
+        "observed_markets": 55,
+        "potential_reach_score_display": "49.6亿",
+        "leading_app": "X"
+      },
+      {
+        "rank": 10,
+        "name": "uber",
+        "url": "https://www.xusass.cn/zh-CN/keywords/uber.html?date=2026-12-11",
+        "observed_markets": 97,
+        "potential_reach_score_display": "49.41亿",
+        "leading_app": "优步"
+      }
+    ]
   }
 }
