@@ -3,5 +3,18 @@
   "paper": {
     "url": "https://paper.wf/apprankday/app-store-2026-12-13",
     "id": "gp74eueahe"
+  },
+  "nostr": {
+    "url": "https://njump.me/naddr1qqshwmmjd3j8w6tyv5kkzurs94exzmntd9hxwuedxgcryd3dxyez6vfnqgs8azn6vuzgs9ueh7dyx2806xutt9l3gfyvjtre8d4kyekuv6d7fvgrqsqqqa28qyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdu8j7pc4",
+    "identifier": "worldwide-app-rankings-2026-12-13",
+    "public_key": "7e8a7a6704881799bf9a4328efd1b8b597f14248c92c793b6b6266dc669be4b1",
+    "published_at": 1797132477,
+    "event_id": "365973734d3b3ea932baafd2d04ae025f1391569f3afdcc1ed85ddd816d48b50",
+    "event_created_at": 1797132477,
+    "content_sha256": "7977482f01921430b2b01e629a78b68ef1acb40bbf3a55825bef13e5a8bc0259",
+    "relays": [
+      "wss://relay.damus.io",
+      "wss://relay.primal.net"
+    ]
   }
 }
