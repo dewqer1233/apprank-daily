@@ -18,7 +18,7 @@ The daily report also covers the top 10 developers by estimated downloads over s
 | 4 | Claude Duet by Anthropic | 250,662 | 127 |
 | 5 | Muse from Meta | 236,050 | 49 |
 
-[本期 CSV](data/2026-12-13.csv) · [历期日报](reports/) · [历期 CSV](data/)
+[本期 CSV](data/2026-12-13.csv) · [本期 Telegraph 日报](https://telegra.ph/2026-12-13-全球免费-App-榜前-50-名--apprankday-12-13) · [历期日报](reports/) · [历期 CSV](data/)
 
 ### 如何使用
 
