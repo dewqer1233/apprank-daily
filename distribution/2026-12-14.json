@@ -15,5 +15,9 @@
     "relays": [
       "wss://relay.primal.net"
     ]
+  },
+  "newsblur": {
+    "url": "https://apprankday.newsblur.com/story/2026-12-14-worldwide/10379583:a04fb4",
+    "story_hash": "10379583:a04fb4"
   }
 }
