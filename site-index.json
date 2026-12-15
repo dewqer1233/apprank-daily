@@ -2,6 +2,17 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-16",
+      "app": "ChatGPT",
+      "downloads": 340810,
+      "markets": 169,
+      "links": {
+        "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2026-12-16.md",
+        "telegraph": "https://telegra.ph/2026-12-16-全球免费-App-榜前-50-名--apprankday-12-15"
+      },
+      "developer": "Google"
+    },
+    {
       "date": "2026-12-15",
       "app": "ChatGPT",
       "downloads": 348568,
