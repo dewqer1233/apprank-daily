@@ -19,8 +19,10 @@ def build_index():
                 "downloads": int(app["estimated_avg_daily_downloads"]), "markets": int(app["observed_markets"]),
                 "links": {"github": f"{REPO}/blob/main/reports/{day}.md"}}
         for kind, chart in extra_charts.load(ROOT, day).items():
+            if kind not in extra_charts.KINDS:
+                continue
             extra_charts.check(kind, chart, day)
-            item[{"developers": "developer", "keywords": "keyword"}[kind]] = chart["top10"][0]["name"]
+            item["developer"] = chart["top10"][0]["name"]
         telegraph = ROOT / "articles" / f"{day}.json"
         if telegraph.exists():
             item["links"]["telegraph"] = json.loads(telegraph.read_text(encoding="utf-8"))["url"]

@@ -85,7 +85,7 @@ def publish_nostr(day, rows, charts, prior, content):
     # A fixed date identifier makes retries and updates replace the same article.
     tags = [["d", slug], ["title", title], ["published_at", str(first_published)], ["t", "appstore"],
             ["summary", f"{rows[0]['app_name']} led the seven-day average download estimates. "
-             "Includes developer rankings and global search terms."]]
+             + ("Includes developer rankings and global search terms." if str(day) < "2026-12-15" else "Includes worldwide developer rankings.")]]
     digest = hashlib.sha256(json.dumps([tags, content], ensure_ascii=False).encode()).hexdigest()
     previous_time = (prior or {}).get("event_created_at", 0)
     same_version = prior and prior.get("content_sha256") == digest

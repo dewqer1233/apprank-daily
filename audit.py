@@ -80,7 +80,7 @@ def audit(day):
     if chart_url(day).encode() not in html or nostr["public_key"].encode() not in html:
         raise ValueError("Public Nostr page is missing its author or dated source")
     print(f"{day}: confirmed GitHub, Telegraph, Paper.wf, Nostr and NewsBlur; "
-          f"{len(rows)} apps, 10 developers and 10 keywords in the source archive.")
+          f"{len(rows)} apps, 10 developers in the source archive.")
 
 
 def recovery_token():

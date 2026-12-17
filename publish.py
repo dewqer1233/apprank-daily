@@ -199,8 +199,8 @@ def readme(day, rows):
         "# apprank.day · 全球免费 App 榜", "",
         "Daily snapshots of the top 50 worldwide free App Store apps, ranked by estimated average daily "
         "downloads over the preceding seven days. Each dated CSV preserves the public chart as observed.", "",
-        "The daily report also covers the top 10 developers by estimated downloads over seven days and "
-        "the top 10 global search terms by potential reach. [Developer and keyword snapshots](supplements/)", "",
+        "The daily report also covers the top 10 developers by estimated downloads over seven days. "
+        "[Developer snapshots](supplements/)", "",
         "[English market brief](https://paper.wf/apprankday/) · [Subscribe via RSS](https://paper.wf/apprankday/feed/) · "
         "[NewsBlur](https://apprankday.newsblur.com/) · [Dated publication links, including Nostr](distribution/)", "",
         f"### [{day} 日报](reports/{day}.md)", "",
@@ -307,7 +307,7 @@ def article_payload(day, rows):
 
 def archived_complete(day):
     receipt = ROOT / "articles" / f"{day}.json"
-    if not receipt.is_file() or set(extra_charts.load(ROOT, day)) != set(extra_charts.KINDS):
+    if not receipt.is_file() or not set(extra_charts.KINDS).issubset(extra_charts.load(ROOT, day)):
         return False
     rows = read_csv(ROOT / "data" / f"{day}.csv")
     _, expected = article_payload(day, rows)
@@ -384,9 +384,9 @@ def publish_day(day, push):
     capture(day, collect_supplements=False)
     if push:
         commit_paths([f"articles/{day}.json", f"reports/{day}.md", "README.md"], f"Link published article for {day}")
-    if set(supplement) != set(extra_charts.KINDS):
+    if not set(extra_charts.KINDS).issubset(supplement):
         raise RuntimeError("Primary chart published; supplementary ranking pending")
-    print(f"Published and verified {day}: 50 apps, 10 developers, 10 keywords, {url}")
+    print(f"Published and verified {day}: 50 apps, 10 developers, {url}")
 
 
 def main():

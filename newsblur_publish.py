@@ -49,7 +49,7 @@ def publish_newsblur(day, rows, prior):
     app = rows[0]
     note = (f"For {app['window_start']} to {app['window_end']}, {app['app_name']} averaged an estimated "
             f"{int(app['estimated_avg_daily_downloads']):,} daily downloads across {app['observed_markets']} "
-            "markets. The brief also covers the leading developers and search terms.")
+            "markets. The brief also covers the leading App Store developers.")
     session = request.build_opener(request.HTTPCookieProcessor(CookieJar()))
     account = api("/api/login", {"username": "apprankday", "password": os.environ["NEWSBLUR_PASSWORD"]}, session)
     if not account.get("authenticated") or account.get("user_id") != USER:

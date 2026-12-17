@@ -1,4 +1,4 @@
-"""Dated public developer and keyword Top 10 snapshots."""
+"""Dated public App Store developer rankings."""
 
 import json
 import re
@@ -8,7 +8,7 @@ from lxml import html
 
 
 SITE = "https://www.xusass.cn"
-KINDS = ("developers", "keywords")
+KINDS = ("developers",)
 
 
 def source(kind, day):
@@ -55,13 +55,7 @@ def parse_chart(kind, raw, day):
                          "observed_markets": int(row.xpath("string(td[4])")),
                          "estimated_period_downloads_display": row.xpath("string(td[5]/b)").strip()})
     else:
-        for rank, card in enumerate(doc.xpath("//article[@class='keyword-card']")[:10], 1):
-            link = card.xpath("header/h3/a")[0]
-            markets = card.xpath("string(header/span[contains(., '已观测市场')]/b)").strip()
-            rows.append({"rank": rank, "name": link.text_content().strip(), "url": SITE + link.get("href"),
-                         "observed_markets": int(markets),
-                         "potential_reach_score_display": card.xpath("string(header/span[@class='kw-score']/b)").strip(),
-                         "leading_app": card.xpath("string(ol/li[1]/a/@title)").strip()})
+        raise ValueError("Unsupported live ranking")
     out = {"source": url, "date": str(day), "top10": rows}
     check(kind, out, day)
     return out
@@ -69,6 +63,8 @@ def parse_chart(kind, raw, day):
 
 def capture(root, day, fetch, write):
     data = load(root, day)
+    if str(day) >= "2026-12-15":
+        data = {k:v for k,v in data.items() if k in KINDS}
     for kind in KINDS:
         if kind in data:
             check(kind, data[kind], day)

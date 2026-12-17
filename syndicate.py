@@ -32,13 +32,13 @@ def english_edition(day, rows, charts):
         f"{r['rank']}. {md(r['app_name'])} — {count(r):,} estimated downloads/day · "
         f"{r['observed_markets']} {'market' if int(r['observed_markets']) == 1 else 'markets'}" for r in rows[:5]))
     dev = charts["developers"]["top10"][:3]
-    words = charts["keywords"]["top10"][:3]
-    sections.extend(["## Developers and search terms",
+    words = charts.get("keywords", {}).get("top10", [])[:3]  # Preserve already-published archives.
+    sections.extend(["## Developers and search terms" if words else "## Developers",
         "The three leading developers by estimated downloads over seven days were "
         + ", ".join(f"{md(r['name'])} ({r['estimated_period_downloads_display']})" for r in dev) + ".",
-        "The leading search terms by estimated potential reach were "
+        *(["The leading search terms by estimated potential reach were "
         + ", ".join(f"{md(r['name'])} ({r['observed_markets']} observed markets)" for r in words) + ". "
-        "Reach combines market population and local popularity. Search counts are a separate measure.",
+        "Reach combines market population and local popularity. Search counts are a separate measure."] if words else []),
         "AppRank estimates daily downloads in each market using the days with observations, then adds "
         "those market averages. These figures are independent estimates based on App Store chart observations.",
         f"[Dated source chart]({chart_url(day)}) · [Methodology]({METHOD}) · "
