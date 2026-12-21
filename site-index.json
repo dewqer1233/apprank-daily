@@ -2,6 +2,16 @@
   "version": 1,
   "editions": [
     {
+      "date": "2026-12-21",
+      "app": "Muse from Meta",
+      "downloads": 509965,
+      "markets": 50,
+      "links": {
+        "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2026-12-21.md",
+        "telegraph": "https://telegra.ph/2026-12-21-全球免费-App-榜前-50-名--apprankday-12-21"
+      }
+    },
+    {
       "date": "2026-12-20",
       "app": "Muse from Meta",
       "downloads": 509957,
