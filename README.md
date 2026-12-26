@@ -6,19 +6,19 @@ The daily report also covers the top 10 developers by estimated downloads over s
 
 [English market brief](https://paper.wf/apprankday/) · [Subscribe via RSS](https://paper.wf/apprankday/feed/) · [NewsBlur](https://apprankday.newsblur.com/) · [Dated publication links, including Nostr](distribution/)
 
-### [2026-12-25 日报](reports/2026-12-25.md)
+### [2026-12-26 日报](reports/2026-12-26.md)
 
-统计期为 2026-12-18 至 2026-12-24。
+统计期为 2026-12-19 至 2026-12-25。
 
 | 排名 | 应用 | 预计日均下载 | 覆盖市场 |
 | ---: | --- | ---: | ---: |
-| 1 | Muse from Meta | 513,592 | 50 |
-| 2 | ChatGPT | 330,046 | 169 |
+| 1 | Muse from Meta | 512,395 | 50 |
+| 2 | ChatGPT | 329,657 | 169 |
 | 3 | 抖音商城 | 253,185 | 1 |
-| 4 | CapCut | 223,210 | 172 |
-| 5 | Claude by Anthropic | 179,718 | 166 |
+| 4 | CapCut | 224,902 | 172 |
+| 5 | Claude by Anthropic | 175,597 | 166 |
 
-[本期 CSV](data/2026-12-25.csv) · [本期 Telegraph 日报](https://telegra.ph/2026-12-25-全球免费-App-榜前-50-名--apprankday-12-25) · [历期日报](reports/) · [历期 CSV](data/)
+[本期 CSV](data/2026-12-26.csv) · [历期日报](reports/) · [历期 CSV](data/)
 
 ### 如何使用
 
@@ -26,4 +26,4 @@ The daily report also covers the top 10 developers by estimated downloads over s
 
 apprank.day averages estimated downloads across observed days for each market, then sums the market averages. Missing data can affect both coverage and rank. Figures are independent estimates. Apple does not supply these download counts.
 
-[apprank.day](https://www.apprank.day/) · [数据来源](https://www.xusass.cn/zh-CN/rankings/global/free/36/2026-12-25/page/1.html) · [估算方法](https://www.xusass.cn/zh-CN/methodology.html)
+[apprank.day](https://www.apprank.day/) · [数据来源](https://www.xusass.cn/zh-CN/rankings/global/free/36/2026-12-26/page/1.html) · [估算方法](https://www.xusass.cn/zh-CN/methodology.html)
