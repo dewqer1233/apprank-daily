@@ -18,7 +18,7 @@ The daily report also covers the top 10 developers by estimated downloads over s
 | 4 | 抖音商城 | 253,185 | 1 |
 | 5 | Claude by Anthropic | 216,759 | 166 |
 
-[本期 CSV](data/2027-01-01.csv) · [历期日报](reports/) · [历期 CSV](data/)
+[本期 CSV](data/2027-01-01.csv) · [本期 Telegraph 日报](https://telegra.ph/2027-01-01-全球免费-App-榜前-50-名--apprankday-01-01) · [历期日报](reports/) · [历期 CSV](data/)
 
 ### 如何使用
 
