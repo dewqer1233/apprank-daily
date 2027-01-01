@@ -2,6 +2,19 @@
   "version": 1,
   "editions": [
     {
+      "date": "2027-01-01",
+      "app": "Muse from Meta",
+      "downloads": 442752,
+      "markets": 50,
+      "links": {
+        "github": "https://github.com/dewqer1233/apprank-daily/blob/main/reports/2027-01-01.md",
+        "telegraph": "https://telegra.ph/2027-01-01-全球免费-App-榜前-50-名--apprankday-01-01",
+        "paper": "https://paper.wf/apprankday/app-store-2027-01-01",
+        "nostr": "https://njump.me/naddr1qqshwmmjd3j8w6tyv5kkzurs94exzmntd9hxwuedxgcrydedxqcj6vp3qgs8azn6vuzgs9ueh7dyx2806xutt9l3gfyvjtre8d4kyekuv6d7fvgrqsqqqa28qyt8wumn8ghj7un9d3shjtnswf5k6ctv9ehx2aqpz3mhxue69uhhyetvv9ujuerpd46hxtnfdukqcj7w"
+      },
+      "developer": "Google"
+    },
+    {
       "date": "2026-12-31",
       "app": "Muse from Meta",
       "downloads": 461747,
